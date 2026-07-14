@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Предложение по проекту · AIX Land × EcoConstruct</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --bg:#0A0F16;
+    --panel:#0E1420;
+    --panel-2:#111826;
+    --amber:#F5B301;
+    --green:#6FCF7C;
+    --ink:#E7ECF3;
+    --muted:#8B96A7;
+    --line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,255,255,.14);
+    --content:840px;
+    --gutter:24px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,sans-serif;
+    font-size:17px;
+    line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+
+  /* ambient glow behind hero */
+  .glow{
+    position:absolute;
+    top:-260px; left:50%;
+    width:900px; height:640px;
+    transform:translateX(-50%);
+    background:radial-gradient(closest-side, rgba(245,179,1,.13), rgba(245,179,1,0) 70%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .wrap{
+    position:relative;
+    z-index:1;
+    max-width:var(--content);
+    margin:0 auto;
+    padding:0 var(--gutter);
+  }
+
+  /* ---------- top ribbon ---------- */
+  .ribbon{
+    border-bottom:1px solid var(--line);
+  }
+  .ribbon .wrap{
+    display:flex; align-items:center; gap:10px;
+    padding-top:20px; padding-bottom:20px;
+    font-family:"JetBrains Mono",monospace;
+    font-size:12.5px; letter-spacing:.02em;
+    color:var(--muted);
+  }
+  .ribbon .dot{ width:6px; height:6px; border-radius:50%; background:var(--amber); flex:none; }
+  .ribbon .eco{ color:var(--green); }
+
+  /* ---------- hero ---------- */
+  .hero{ padding:96px 0 84px; }
+  .kicker{
+    font-family:"JetBrains Mono",monospace;
+    font-size:12.5px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--amber);
+    margin:0 0 26px;
+  }
+  h1{
+    font-family:"Manrope",sans-serif;
+    font-weight:800;
+    font-size:clamp(2.3rem,6.4vw,3.7rem);
+    line-height:1.06;
+    letter-spacing:-.02em;
+    margin:0 0 26px;
+    max-width:15ch;
+  }
+  h1 .hl{ color:var(--amber); }
+  .lead{
+    font-size:clamp(1.05rem,2.4vw,1.25rem);
+    color:var(--muted);
+    max-width:52ch;
+    margin:0;
+  }
+
+  /* ---------- sections ---------- */
+  section{ border-top:1px solid var(--line); }
+  .block{ padding:78px 0; }
+  .label{
+    font-family:"JetBrains Mono",monospace;
+    font-size:12px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--muted);
+    margin:0 0 20px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .label::before{
+    content:""; width:22px; height:1px; background:var(--amber); opacity:.9;
+  }
+  h2{
+    font-family:"Manrope",sans-serif;
+    font-weight:800;
+    font-size:clamp(1.5rem,3.6vw,2.1rem);
+    line-height:1.15;
+    letter-spacing:-.015em;
+    margin:0 0 22px;
+    max-width:22ch;
+  }
+  p{ margin:0 0 18px; color:var(--ink); }
+  p:last-child{ margin-bottom:0; }
+  .soft{ color:var(--muted); }
+
+  /* ---------- callout ---------- */
+  .callout{
+    background:linear-gradient(180deg,var(--panel),var(--panel-2));
+    border:1px solid var(--line-strong);
+    border-left:3px solid var(--amber);
+    border-radius:14px;
+    padding:34px 34px 32px;
+  }
+  .callout .label{ color:var(--amber); }
+  .callout .label::before{ background:var(--amber); }
+
+  /* ---------- conveyor (signature) ---------- */
+  .pipe{ position:relative; margin-top:8px; }
+  .rail{
+    position:absolute;
+    left:23px; top:22px; bottom:22px;
+    width:2px;
+    background:linear-gradient(180deg,var(--amber),rgba(245,179,1,.25));
+    transform:scaleY(0);
+    transform-origin:top center;
+    transition:transform 1.7s cubic-bezier(.22,.61,.36,1);
+    box-shadow:0 0 14px rgba(245,179,1,.35);
+  }
+  .step{
+    position:relative;
+    display:grid;
+    grid-template-columns:48px 1fr;
+    column-gap:22px;
+    padding:14px 0;
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .node{
+    width:48px; height:48px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:"JetBrains Mono",monospace;
+    font-size:14px; font-weight:500;
+    color:var(--muted);
+    background:var(--bg);
+    border:1px solid var(--line-strong);
+    transition:color .5s ease, border-color .5s ease, box-shadow .5s ease, background .5s ease;
+    z-index:1;
+  }
+  .step-t{
+    font-family:"Manrope",sans-serif;
+    font-weight:700;
+    font-size:1.06rem;
+    letter-spacing:-.01em;
+    margin:6px 0 3px;
+  }
+  .step-d{ color:var(--muted); font-size:.98rem; margin:0; }
+  .step-d b{ color:var(--ink); font-weight:600; }
+
+  /* revealed state */
+  .pipe.in .rail{ transform:scaleY(1); }
+  .pipe.in .step{ opacity:1; transform:none; }
+  .pipe.in .step:nth-child(2){ transition-delay:.18s; }
+  .pipe.in .step:nth-child(3){ transition-delay:.48s; }
+  .pipe.in .step:nth-child(4){ transition-delay:.78s; }
+  .pipe.in .step:nth-child(5){ transition-delay:1.08s; }
+  .pipe.in .step:nth-child(6){ transition-delay:1.38s; }
+  .pipe.in .node{
+    color:#0A0F16; background:var(--amber);
+    border-color:var(--amber);
+    box-shadow:0 0 0 5px rgba(245,179,1,.12), 0 0 18px rgba(245,179,1,.4);
+  }
+
+  .pipe-note{
+    margin-top:26px; padding-left:70px;
+    color:var(--muted); font-size:.98rem;
+    max-width:56ch;
+  }
+
+  /* ---------- stack chips ---------- */
+  .chips{ display:flex; flex-wrap:wrap; gap:10px; margin:4px 0 24px; }
+  .chip{
+    font-family:"JetBrains Mono",monospace;
+    font-size:13px;
+    color:var(--ink);
+    background:var(--panel);
+    border:1px solid var(--line-strong);
+    border-radius:999px;
+    padding:8px 15px;
+    transition:border-color .25s ease, color .25s ease, transform .25s ease;
+  }
+  .chip:hover{ border-color:var(--amber); color:var(--amber); transform:translateY(-2px); }
+
+  /* ---------- offer / cta ---------- */
+  .metric{
+    display:inline-block;
+    font-family:"JetBrains Mono",monospace;
+    font-size:13px; letter-spacing:.01em;
+    color:var(--amber);
+    border:1px dashed rgba(245,179,1,.4);
+    border-radius:10px;
+    padding:10px 15px;
+    margin:6px 0 30px;
+  }
+  .cta{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:"Manrope",sans-serif; font-weight:700;
+    font-size:1.02rem;
+    color:#0A0F16;
+    background:var(--amber);
+    border:none; border-radius:12px;
+    padding:15px 26px;
+    text-decoration:none;
+    transition:transform .22s ease, box-shadow .22s ease, background .22s ease;
+    box-shadow:0 10px 30px rgba(245,179,1,.16);
+  }
+  .cta:hover{ transform:translateY(-2px); box-shadow:0 16px 40px rgba(245,179,1,.28); background:#ffc61f; }
+
+  /* ---------- footer ---------- */
+  footer{ border-top:1px solid var(--line); }
+  footer .wrap{
+    padding:30px 0 44px;
+    font-family:"JetBrains Mono",monospace;
+    font-size:12px; letter-spacing:.04em;
+    color:var(--muted);
+    display:flex; align-items:center; gap:10px;
+  }
+  footer .eco{ color:var(--green); }
+
+  /* ---------- scroll reveal for prose blocks ---------- */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:600px){
+    :root{ --gutter:20px; }
+    body{ font-size:16px; }
+    .hero{ padding:64px 0 56px; }
+    .block{ padding:56px 0; }
+    .callout{ padding:26px 22px; border-radius:12px; }
+    .rail{ left:19px; }
+    .step{ grid-template-columns:40px 1fr; column-gap:16px; }
+    .node{ width:40px; height:40px; font-size:13px; }
+    .pipe-note{ padding-left:0; }
+    .ribbon .wrap{ flex-wrap:wrap; gap:8px; }
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{ scroll-behavior:auto; }
+    .rail{ transform:scaleY(1); transition:none; }
+    .step{ opacity:1; transform:none; transition:none; }
+    .node{ color:#0A0F16; background:var(--amber); border-color:var(--amber); box-shadow:none; }
+    .reveal{ opacity:1; transform:none; transition:none; }
+    .glow{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- top ribbon -->
+  <div class="ribbon">
+    <div class="wrap">
+      <span class="dot"></span>
+      <span>Предложение по проекту · AIX&nbsp;Land&nbsp;<span class="eco">×&nbsp;EcoConstruct</span></span>
+    </div>
+  </div>
+
+  <!-- hero -->
+  <header class="hero">
+    <span class="glow"></span>
+    <div class="wrap">
+      <p class="kicker">Идеи по проекту · после созвона</p>
+      <h1>ИИ, который <span class="hl">делает работу</span> — а не отвечает</h1>
+      <p class="lead">Разбор проекта AIX Land и предложение по первому конкретному шагу — на живом бизнесе EcoConstruct.</p>
+    </div>
+  </header>
+
+  <!-- что зацепило -->
+  <section>
+    <div class="wrap block reveal">
+      <p class="label">Что зацепило</p>
+      <h2>Сильная идея с реальной опорой</h2>
+      <p>AIX Land — это агентный слой, где ИИ ведёт процесс по всей цепочке: от заявки до счёта. Центральная AIX оркестрирует, а фач-агенты исполняют конкретные задачи.</p>
+      <p class="soft">За концепцией стоит живой бизнес EcoConstruct, а не только слайды. Это редкость — и это преимущество.</p>
+    </div>
+  </section>
+
+  <!-- одно наблюдение -->
+  <section>
+    <div class="wrap block reveal">
+      <div class="callout">
+        <p class="label">Одно наблюдение</p>
+        <h2>Сначала одна вертикаль — до конца</h2>
+        <p>Сейчас AIX Land — это пять продуктов сразу: браузер, digital twin, маркетплейс мастеров, edge-ИИ и chain. Как видение — отлично.</p>
+        <p class="soft">Но чтобы поехало и приносило деньги, не стоит строить всё параллельно. Возьмите одну вертикаль и доведите её до конца на EcoConstruct — от заявки до счёта. Это станет доказательством концепции и фундаментом для масштабирования.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- с чего я бы начал -->
+  <section>
+    <div class="wrap block">
+      <div class="reveal">
+        <p class="label">С чего я бы начал</p>
+        <h2>Агент «WP&nbsp;+&nbsp;Нормы»</h2>
+      </div>
+
+      <div class="pipe" id="pipe">
+        <div class="rail"></div>
+
+        <div class="step">
+          <div class="node">01</div>
+          <div>
+            <p class="step-t">Заявка</p>
+            <p class="step-d">Клиент оставляет запрос на объект.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="node">02</div>
+          <div>
+            <p class="step-t">Данные объекта</p>
+            <p class="step-d">Агент подтягивает параметры здания.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="node">03</div>
+          <div>
+            <p class="step-t">Подбор и расчёт</p>
+            <p class="step-d">Тепловой насос и мощность под объект.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="node">04</div>
+          <div>
+            <p class="step-t">Нормы и субсидии</p>
+            <p class="step-d">Проверка <b>GEG / EPBD</b>, подбор программ <b>BEG / BAFA</b>.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="node">05</div>
+          <div>
+            <p class="step-t">Готовое КП</p>
+            <p class="step-d">Коммерческое предложение в Word за минуты.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="pipe-note">Узко, измеримо и снимает реальную боль. Если КП сейчас собираются вручную — агент сокращает это с часов до минут.</p>
+    </div>
+  </section>
+
+  <!-- стек -->
+  <section>
+    <div class="wrap block reveal">
+      <p class="label">Стек</p>
+      <h2>Ровно то, что уже в архитектуре AIX</h2>
+      <div class="chips">
+        <span class="chip">Python</span>
+        <span class="chip">FastAPI</span>
+        <span class="chip">Claude API</span>
+        <span class="chip">RAG по нормам</span>
+        <span class="chip">PostgreSQL</span>
+        <span class="chip">Генерация Word</span>
+      </div>
+      <p class="soft">Совпадает со вторым слоем вашей инфраструктуры (Python · LangGraph · Claude API · MCP) — первый агент сразу ложится в общую систему.</p>
+    </div>
+  </section>
+
+  <!-- предложение -->
+  <section>
+    <div class="wrap block reveal">
+      <p class="label">Предложение</p>
+      <h2>Небольшой пилот на этом агенте</h2>
+      <p>Один результат, один срок, чёткий критерий готовности. Без большого контракта на старте.</p>
+      <span class="metric">Метрика: время на подготовку КП — до и после</span>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span class="dot" style="width:6px;height:6px;border-radius:50%;background:var(--amber);display:inline-block;"></span>
+      <span>AIX&nbsp;Land&nbsp;<span class="eco">×&nbsp;EcoConstruct</span></span>
+    </div>
+  </footer>
+
+<script>
+  (function(){
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // generic reveals
+    var reveals = document.querySelectorAll(".reveal");
+    var pipe = document.getElementById("pipe");
+
+    if (reduce || !("IntersectionObserver" in window)) {
+      reveals.forEach(function(el){ el.classList.add("in"); });
+      if (pipe) pipe.classList.add("in");
+      return;
+    }
+
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold:.18, rootMargin:"0px 0px -8% 0px" });
+
+    reveals.forEach(function(el){ io.observe(el); });
+
+    if (pipe){
+      var pio = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting){
+            e.target.classList.add("in");
+            pio.unobserve(e.target);
+          }
+        });
+      }, { threshold:.25 });
+      pio.observe(pipe);
+    }
+  })();
+</script>
+</body>
+</html>
