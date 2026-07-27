@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Агент «WP + Нормы» · Питч</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0F16;--bg2:#0D141E;--surface:#111C28;--surface2:#152230;
+    --line:#233241;--text:#E8EDF3;--muted:#8B99A9;--dim:#5C6B7C;
+    --amber:#F5B301;--amber-soft:#FFCF4D;--green:#6FCF7C;--red:#F2665A;
+    --maxw:860px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  html.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  html.js .reveal.in{opacity:1;transform:none}
+  body{
+    background:
+      radial-gradient(1000px 560px at 85% -8%, rgba(245,179,1,0.06), transparent 60%),
+      radial-gradient(800px 460px at -10% 15%, rgba(111,207,124,0.03), transparent 55%),
+      var(--bg);
+    color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.62;
+    -webkit-font-smoothing:antialiased;padding:0 20px 90px;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto}
+  h1,h2,h3{font-family:'Manrope',sans-serif;letter-spacing:-.01em}
+
+  header{padding:56px 0 42px;border-bottom:1px solid var(--line)}
+  .topline{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:30px;display:flex;align-items:center;gap:10px}
+  .topline .dot{width:6px;height:6px;border-radius:50%;background:var(--amber)}
+  .topline .green{color:var(--green)}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:16px}
+  h1{font-weight:800;font-size:clamp(31px,6.4vw,50px);line-height:1.06;margin-bottom:20px}
+  h1 em{font-style:normal;color:var(--amber)}
+  .lede{font-size:clamp(16px,2.3vw,18.5px);color:var(--muted);max-width:56ch}
+
+  section{padding:50px 0;border-bottom:1px solid var(--line)}
+  .kicker{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:14px;display:flex;align-items:center;gap:9px}
+  .kicker::before{content:"";width:20px;height:1px;background:var(--amber)}
+  h2{font-weight:700;font-size:clamp(22px,3.8vw,28px);line-height:1.16;margin-bottom:16px}
+  p.body{color:var(--muted);font-size:16px;max-width:64ch}
+  p.body + p.body{margin-top:12px}
+  p.body strong{color:var(--text);font-weight:600}
+
+  /* agent pipeline */
+  .flow{position:relative;margin-top:30px;padding-left:6px}
+  .flow::before{content:"";position:absolute;left:17px;top:10px;bottom:10px;width:2px;
+    background:linear-gradient(180deg,var(--amber),rgba(245,179,1,.14));
+    transform:scaleY(var(--draw,0));transform-origin:top;transition:transform 1s cubic-bezier(.4,0,.2,1)}
+  html:not(.js) .flow::before{transform:scaleY(1)}
+  .step{position:relative;display:flex;gap:18px;padding:0 0 24px 0}
+  html.js .step{opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease}
+  html.js .step.in{opacity:1;transform:none}
+  .step:last-child{padding-bottom:0}
+  .node{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:var(--surface2);border:2px solid var(--amber);
+    display:grid;place-items:center;z-index:1;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:500;color:var(--amber-soft);box-shadow:0 0 0 5px var(--bg)}
+  .step-body{padding-top:3px}
+  .step-body h3{font-size:16.5px;font-weight:700;margin-bottom:2px}
+  .step-body span{color:var(--muted);font-size:14.5px}
+
+  /* process cards */
+  .process{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+  .p-card{display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .p-num{flex:0 0 auto;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;color:var(--amber-soft);
+    border:1.5px solid var(--amber);border-radius:6px;padding:5px 9px;margin-top:2px}
+  .p-body h3{font-size:15.5px;font-weight:700;margin-bottom:3px}
+  .p-body p{color:var(--muted);font-size:14.3px}
+  .process-note{margin-top:18px;background:var(--bg2);border:1px dashed var(--line);border-radius:10px;padding:13px 15px;color:var(--muted);font-size:14px}
+  .process-note b{color:var(--amber-soft)}
+
+  /* model cards */
+  .models{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+  .m-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .m-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  .m-name{font-family:'Manrope',sans-serif;font-weight:700;font-size:15.5px}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;padding:4px 11px;border-radius:20px;font-weight:500;white-space:nowrap}
+  .badge.ok{background:rgba(111,207,124,.1);color:var(--green);border:1px solid rgba(111,207,124,.3)}
+  .badge.opt{background:rgba(245,179,1,.1);color:var(--amber-soft);border:1px solid rgba(245,179,1,.3)}
+  .badge.warn{background:rgba(242,102,90,.1);color:var(--red);border:1px solid rgba(242,102,90,.32)}
+  .m-card p{color:var(--muted);font-size:14px}
+  .m-card p b{color:var(--text);font-weight:600}
+
+  /* trust cards */
+  .trust-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:24px}
+  @media(min-width:620px){.trust-grid{grid-template-columns:1fr 1fr}}
+  .t-card{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:10px;padding:15px 17px}
+  .t-card h3{font-size:15px;font-weight:700;margin-bottom:4px}
+  .t-card p{color:var(--muted);font-size:13.8px}
+
+  .metric{display:inline-block;margin-top:22px;padding:14px 18px;border-radius:12px;background:var(--surface);border:1px dashed rgba(245,179,1,.4);color:var(--muted);font-size:15px}
+  .metric b{color:var(--amber-soft);font-weight:600}
+
+  /* cost cards */
+  .cost-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:24px}
+  @media(min-width:620px){.cost-grid{grid-template-columns:repeat(3,1fr)}}
+  .cost-card{background:linear-gradient(180deg,var(--surface),var(--bg2));border:1px solid var(--line);border-radius:12px;padding:18px}
+  .cost-card .val{font-family:'Manrope',sans-serif;font-weight:800;font-size:24px;color:var(--amber-soft);margin-bottom:5px}
+  .cost-card .lbl{color:var(--muted);font-size:13.2px}
+
+  @media(max-width:560px){header{padding:44px 0 34px}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="wrap">
+
+  <header>
+    <div class="topline"><span class="dot"></span>Питч пилота &nbsp;·&nbsp; AIX&nbsp;Land <span class="green">× EcoConstruct</span></div>
+    <div class="eyebrow">Первый фач-агент · «WP + Нормы»</div>
+    <h1>Готовый Angebot <em>за минуты</em>, а не за часы</h1>
+    <p class="lede">Агент, который превращает заявку клиента в готовое коммерческое предложение по тепловому насосу — с проверенными нормами и субсидиями. Первая рабочая вертикаль AIX Land на живом бизнесе EcoConstruct.</p>
+  </header>
+
+  <section class="reveal">
+    <div class="kicker">Что делает агент</div>
+    <h2>Пять шагов — один конвейер</h2>
+    <div class="flow" id="flow">
+      <div class="step"><div class="node">01</div><div class="step-body"><h3>Заявка</h3><span>Клиент или менеджер вводит данные объекта</span></div></div>
+      <div class="step"><div class="node">02</div><div class="step-body"><h3>Данные объекта</h3><span>Агент собирает параметры здания</span></div></div>
+      <div class="step"><div class="node">03</div><div class="step-body"><h3>Подбор и расчёт</h3><span>Тепловой насос и мощность — считает код, не «фантазия» ИИ</span></div></div>
+      <div class="step"><div class="node">04</div><div class="step-body"><h3>Нормы и субсидии</h3><span>GEG / EPBD, программы BEG / KfW — с цитатой источника</span></div></div>
+      <div class="step"><div class="node">05</div><div class="step-body"><h3>Готовое КП</h3><span>Angebot в Word в вашем фирменном формате</span></div></div>
+    </div>
+    <div class="metric">Метрика пилота: <b>время подготовки одного КП</b> — до и после.</div>
+  </section>
+
+  <section class="reveal">
+    <div class="kicker">Процесс разработки</div>
+    <h2>Поэтапно, с видимым результатом на каждом шаге</h2>
+    <p class="body">Никакого «чёрного ящика на три месяца». Проект идёт короткими этапами, каждый завершается конкретным результатом, который можно посмотреть и пощупать. После любого этапа можно скорректировать курс.</p>
+    <div class="process">
+      <div class="p-card"><span class="p-num">1</span><div class="p-body"><h3>Погружение в процесс</h3><p>Разбираем, как КП готовятся сейчас: созвоны с менеджером, реальные примеры Angebot, каталог насосов. Фиксируем текущее время подготовки.</p></div></div>
+      <div class="p-card"><span class="p-num">2</span><div class="p-body"><h3>База знаний по нормам</h3><p>Загружаем актуальные тексты норм и условий субсидий. Агент будет не «вспоминать» правила, а находить и цитировать конкретный параграф.</p></div></div>
+      <div class="p-card"><span class="p-num">3</span><div class="p-body"><h3>Логика подбора и расчёта</h3><p>Подбор насоса и расчёт мощности — детерминированный код по формулам. Числа всегда проверяемы.</p></div></div>
+      <div class="p-card"><span class="p-num">4</span><div class="p-body"><h3>Сборка агента</h3><p>Соединяем шаги в единый конвейер (LangGraph — тот же фреймворк, что в архитектуре AIX Land) с контрольной точкой: нормы и субсидии подтверждает человек.</p></div></div>
+      <div class="p-card"><span class="p-num">5</span><div class="p-body"><h3>Генерация документа и форма</h3><p>Готовый Word в вашем фирменном шаблоне + простая веб-форма для менеджера.</p></div></div>
+      <div class="p-card"><span class="p-num">6</span><div class="p-body"><h3>Тест на реальных кейсах</h3><p>Прогоняем реальные исторические заявки, сравниваем с КП, которые делал человек, замеряем экономию времени.</p></div></div>
+    </div>
+    <div class="process-note"><b>Ориентировочный срок пилота:</b> 13–17 недель от старта до работы на реальных заявках.</div>
+  </section>
+
+  <section class="reveal">
+    <div class="kicker">Выбор модели ИИ</div>
+    <h2>Сравнили — платные и открытые</h2>
+    <p class="body">Для этой задачи модель должна хорошо работать с немецким юридическим языком и — критично — соответствовать GDPR: через агента проходят данные объектов и клиентов, они не должны покидать ЕС.</p>
+    <div class="models">
+      <div class="m-card">
+        <div class="m-top"><span class="m-name">Claude (Anthropic) — гибрид двух моделей</span><span class="badge ok">✓ Рекомендуем</span></div>
+        <p>Топ по немецкому юридическому языку в независимых тестах. Развёртывается через AWS в регионе <b>Frankfurt — данные остаются в Германии</b>. Совпадает со стеком AIX Land (Claude API + MCP). Быстрая модель на простых шагах, сильная — на проверке норм: качество там, где важно, экономия там, где можно.</p>
+      </div>
+      <div class="m-card">
+        <div class="m-top"><span class="m-name">Mistral (Франция)</span><span class="badge ok">✓ Сильная альтернатива</span></div>
+        <p>Единственная модель топ-уровня с <b>родным европейским хостингом</b> — юридически самый чистый GDPR-вариант, вообще без американского облака. На тестах немецкой административной документации показала себя отлично. Держим как план Б, если приоритет — максимальный суверенитет данных.</p>
+      </div>
+      <div class="m-card">
+        <div class="m-top"><span class="m-name">Gemini (Google)</span><span class="badge opt">Возможна</span></div>
+        <p>Сильный немецкий, есть EU-регион. Рабочий вариант, но не даёт преимуществ перед Claude для этой задачи, а совместимость со стеком AIX Land — ниже.</p>
+      </div>
+      <div class="m-card">
+        <div class="m-top"><span class="m-name">Kimi K3 (Moonshot AI, Китай)</span><span class="badge warn">Пока нет</span></div>
+        <p>Самая обсуждаемая новинка июля — по независимым рейтингам в топ-5 моделей мира, вышла 16.07, открытые веса опубликованы буквально на днях. Но: API работает через серверы вне ЕС (GDPR-риск), а собственный запуск требует кластер из десятков GPU — несоразмерно масштабу пилота. <b>Следим за развитием</b> — если появится европейский хостинг, пересмотрим.</p>
+      </div>
+      <div class="m-card">
+        <div class="m-top"><span class="m-name">Qwen / DeepSeek (open-source)</span><span class="badge warn">Пока нет</span></div>
+        <p>Очень дёшевы, но на немецком юридическом языке заметно слабее лидеров, а API-варианты работают через Китай (DeepSeek уже блокировался в ЕС по GDPR-основаниям). Собственный запуск в Германии возможен и станет выгодным при большом масштабе — вернёмся к этому после пилота.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="kicker">Надёжность</div>
+    <h2>Почему агент не «придумает» норму</h2>
+    <p class="body">Ошибка в субсидии — репутационный риск. Поэтому в архитектуру встроены четыре защиты:</p>
+    <div class="trust-grid">
+      <div class="t-card"><h3>Цитата или ничего</h3><p>Каждое утверждение о норме привязано к цитате из документа. Без источника — не попадает в КП.</p></div>
+      <div class="t-card"><h3>Человек подтверждает</h3><p>Нормы и субсидии проверяет менеджер на экране контроля перед финализацией документа.</p></div>
+      <div class="t-card"><h3>Числа считает код</h3><p>Мощность и суммы — по формулам, а не «мнением» модели. Арифметика всегда точна.</p></div>
+      <div class="t-card"><h3>База норм обновляема</h3><p>Законы и ставки меняются (последняя реформа — июль 2026). База версионируется и обновляется штатно.</p></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="kicker">Дальше</div>
+    <h2>Один агент — фундамент всей системы</h2>
+    <p class="body">Пилот «WP + Нормы» — это первая рабочая вертикаль AIX Land: реальный фач-агент, реальный процесс, измеримый результат. База знаний по нормам, собранная для него, станет фундаментом для остальных агентов — санация, ремесло, энергоэффективность.</p>
+  </section>
+
+  <section class="reveal">
+    <div class="kicker">Стоимость эксплуатации</div>
+    <h2>Содержание агента — копейки</h2>
+    <p class="body">Операционные расходы после запуска: API-модели, хостинг, база данных.</p>
+    <div class="cost-grid">
+      <div class="cost-card"><div class="val">€0.02–0.10</div><div class="lbl">за одно сгенерированное КП — токены модели, с учётом кэширования базы норм</div></div>
+      <div class="cost-card"><div class="val">€20–200</div><div class="lbl">в месяц при объёме 500–2000 КП — API + хостинг + база данных, в зависимости от модели</div></div>
+      <div class="cost-card"><div class="val">€0</div><div class="lbl">за векторную базу знаний — работает внутри существующей PostgreSQL</div></div>
+    </div>
+    <div class="process-note">Это только эксплуатация. Точные цифры замеряются на этапе тестирования на реальных заявках.</div>
+  </section>
+
+</div>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:0.14});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const flow = document.getElementById('flow');
+  const steps = flow.querySelectorAll('.step');
+  const fio = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ flow.style.setProperty('--draw',1); steps.forEach((s,i)=>setTimeout(()=>s.classList.add('in'),160*i)); fio.disconnect(); } });
+  },{threshold:0.15});
+  fio.observe(flow);
+</script>
+</body>
+</html>
